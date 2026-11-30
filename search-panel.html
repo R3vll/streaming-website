@@ -1,0 +1,24 @@
+<!-- SEARCH CONSOLE -->
+<section id="imdbSearch" class="mb-space-xl group">
+  <div class="rounded-2xl bg-black border border-outline-variant p-space-md shadow-xl cursor-group">
+    <div class="flex flex-col md:flex-row gap-space-sm items-stretch md:items-center">
+      <div class="flex-1 relative">
+        <button id="imdbSearchBtn" type="button" title="Search" aria-label="Search" class="absolute left-2 top-1/2 -translate-y-1/2 p-1 text-primary hover:text-secondary cursor-pointer z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200"><span class="material-symbols-outlined text-[20px] pointer-events-none">search</span></button>
+        <input id="imdbSearchInput" type="search" autocomplete="off" placeholder="Type a movie, TV show or anime name…" class="w-full bg-surface-container-lowest border border-primary/25 rounded-xl pl-11 pr-4 py-3 text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-secondary focus:shadow-[0_0_0_1px_rgba(76,215,246,0.5)] font-body-md"/>
+      <div class="flex gap-2 shrink-0">
+        <button type="button" data-filter="all" class="imdb-filter px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-md">All</button>
+        <button type="button" data-filter="movie" class="imdb-filter px-4 py-2 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md hover:text-secondary transition-colors">Movies</button>
+        <button type="button" data-filter="tv" class="imdb-filter px-4 py-2 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md hover:text-secondary transition-colors">TV Shows</button>
+        <button type="button" data-filter="anime" class="imdb-filter px-4 py-2 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md hover:text-secondary transition-colors">Animes</button>
+      </div>
+    </div>
+    <div class="mt-3 flex items-center justify-between gap-3 font-code-telemetry text-code-telemetry text-on-surface-variant">
+      <span id="imdbStatus"></span>
+      <span class="flex items-center gap-3 shrink-0">
+        <a id="imdbExternal" href="#" target="_blank" rel="noopener" class="hidden font-code-telemetry text-code-telemetry text-primary hover:underline">SEARCH THE WEB ↗</a>
+        <span id="imdbClear" class="hidden cursor-pointer text-secondary hover:text-primary">CLEAR ✕</span>
+      </span>
+    </div>
+  </div>
+  <div id="imdbResults" class="hidden mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3"></div>
+</section>
