@@ -167,7 +167,7 @@ function renderBookmarksGrid() {
 function resultCard(t) {
   var key = t._i !== undefined ? String(t._i) : 'live:' + encodeURIComponent(t.title);
   var rating = t.rating ? '★ ' + Number(t.rating).toFixed(1) : '—';
-  return '<div class="imdb-card group relative rounded-xl bg-surface-container-low p-2 hover:bg-surface-container-high hover:shadow-[0_0_18px_-4px_rgba(34,211,238,0.5)] hover:-translate-y-0.5 transition-all cursor-pointer" data-key="' + esc(key) + '">' +
+  return '<div class="imdb-card group relative rounded-xl bg-surface-container-low/80 backdrop-blur-md border border-[rgba(168,85,247,0.2)] p-2 hover:bg-surface-container-high hover:border-[rgba(168,85,247,0.5)] hover:shadow-[0_0_18px_-4px_rgba(168,85,247,0.5)] hover:-translate-y-0.5 transition-all cursor-pointer" data-key="' + esc(key) + '">' +
     '<div class="aspect-[2/3] rounded-lg overflow-hidden bg-surface-container-lowest">' + posterBlock(t) +
       '<div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-surface-container-lowest/85 backdrop-blur-md text-primary font-code-telemetry text-[10px]">' + rating + '</div>' +
     '</div>' +
@@ -179,10 +179,10 @@ function resultCard(t) {
 
 function gridCard(t) {
   var key = String(t._i);
-  return '<div class="imdb-card group flex flex-col rounded-2xl bg-surface-container-low p-space-sm shadow-xl hover:shadow-2xl transition-all cursor-pointer" data-key="' + esc(key) + '">' +
+  return '<div class="imdb-card group flex flex-col rounded-2xl bg-surface-container-low/80 backdrop-blur-md border border-[rgba(168,85,247,0.2)] p-space-sm shadow-xl hover:border-[rgba(168,85,247,0.5)] hover:shadow-[0_0_24px_-4px_rgba(168,85,247,0.35)] hover:-translate-y-1 transition-all cursor-pointer" data-key="' + esc(key) + '">' +
     '<div class="relative w-full aspect-[2/3] rounded-xl overflow-hidden bg-surface-container-lowest mb-space-sm">' + posterBlock(t) +
       '<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>' +
-      '<div class="absolute top-2 left-2 px-2 py-0.5 rounded bg-surface-container-lowest/80 backdrop-blur-md text-secondary font-code-telemetry text-code-telemetry">' + (t.ready ? '▶ READY' : (t.anime ? 'ANIMES' : (t.type === 'tv' ? 'SERIES' : 'FEATURE'))) + '</div>' +
+      '<div class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-secondary/15 border border-secondary/40 backdrop-blur-md text-secondary font-code-telemetry text-code-telemetry flex items-center gap-1.5">' + (t.ready ? '<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>▶ READY' : (t.anime ? 'ANIMES' : (t.type === 'tv' ? 'SERIES' : 'FEATURE'))) + '</div>' +
       '<div class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-surface-container-lowest/85 backdrop-blur-md text-primary font-code-telemetry text-[11px] flex items-center gap-1"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings: \'FILL\' 1;">star</span>' + Number(t.rating || 0).toFixed(1) + '</div>' +
     '</div>' +
     '<div class="flex flex-col gap-1 px-1">' +
@@ -210,7 +210,7 @@ function renderGenreChips() {
   box.innerHTML = ['All'].concat(genres).map(function (g) {
     var active = g === movieGenre;
     return '<button type="button" data-genre="' + esc(g) + '" class="genre-chip shrink-0 rounded-full px-4 py-1.5 font-label-md text-label-md transition-colors ' +
-      (active ? 'bg-white text-[#0b0d0e] shadow-sm' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high') + '">' + esc(g) + '</button>';
+      (active ? 'bg-[#a855f7] text-white shadow-[0_0_16px_rgba(168,85,247,0.4)]' : 'bg-[#131224] border border-[rgba(255,255,255,0.08)] text-on-surface-variant hover:text-on-surface hover:border-[#a855f7] hover:bg-[rgba(168,85,247,0.08)]') + '">' + esc(g) + '</button>';
   }).join('');
 }
 

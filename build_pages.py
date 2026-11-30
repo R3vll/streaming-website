@@ -35,6 +35,20 @@ ACTIVE_CLASSES = 'px-3 py-1.5 transition-colors bg-primary-container text-on-pri
 INACTIVE_CLASSES = 'px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors font-label-lg text-label-lg'
 
 
+def section_head(title, subtitle):
+    """One consistent section header: violet dot + glow, uppercase Space
+    Grotesk heading, muted subtitle below (DESIGN.md pattern)."""
+    return (
+        '<div class="flex flex-col gap-space-sm pb-2">\n'
+        '<div class="flex items-center gap-2">\n'
+        '<span class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_#ddb7ff]"></span>\n'
+        '<span class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">' + title + '</span>\n'
+        '</div>\n'
+        '<span class="font-body-sm text-body-sm text-on-surface-variant">' + subtitle + '</span>\n'
+        '</div>\n'
+    )
+
+
 def nav_link(path, href, text, active):
     aria = ' aria-current="page"' if active else ''
     css = ACTIVE_CLASSES if active else INACTIVE_CLASSES
@@ -64,36 +78,26 @@ def page_shell(page):
         middle = (middle[:s1] +
                   '<div id="genreChips" class="flex items-center gap-2 overflow-x-auto scroll-smooth pb-2 mb-2" style="mask-image:linear-gradient(to right,#000 92%,transparent)"></div>\n'
                   '<div class="font-code-telemetry text-code-telemetry text-secondary mb-space-sm">Movies · newest first · names, ratings and posters</div>\n'
-                  '<div id="latestMovies" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter"></div>\n' +
+                  '<div id="latestMovies" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-gutter"></div>\n' +
                   middle[e1:])
         s2 = middle.index('<!-- TV FILTERS -->')
         middle = (middle[:s2] +
                   '<div class="font-code-telemetry text-code-telemetry text-secondary mb-space-sm">TV shows · newest first · names, ratings and posters</div>\n'
-                  '<div id="latestTv" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter"></div>\n')
+                  '<div id="latestTv" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-gutter"></div>\n')
         middle = middle.replace('HOLO-THEATER // FEATURED MOVIES', 'LATEST MOVIES // NEWEST FIRST')
         middle = middle.replace('SYNDICATE // BINGEWORTHY SERIES', 'LATEST TV SHOWS // NEWEST FIRST')
         anime_section = (
             '</section>\n'
             '<section class="flex flex-col gap-space-md mb-space-xl">\n'
-            '<div class="flex flex-col gap-space-sm pb-2">\n'
-            '<div class="flex items-center gap-2">\n'
-            '<span class="w-2.5 h-2.5 rounded-full bg-secondary shadow-[0_0_10px_#4cd7f6]"></span>\n'
-            '<span class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">ANIMES // TOP RATED</span>\n'
-            '</div>\n'
-            '<span class="font-body-sm text-body-sm text-on-surface-variant">Top-rated animes films and series with posters</span>\n'
-            '</div>\n'
-            '<div id="animeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter"></div>\n'
+            + section_head('ANIMES // TOP RATED', 'Top-rated animes films and series with posters')
+            + '<div id="animeGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-gutter"></div>\n'
         )
         middle = middle + anime_section + '\n'
         verified_section = (
             '</section>\n'
             '<section class="flex flex-col gap-space-md mb-space-xl">\n'
-            '<div class="flex items-center gap-2">\n'
-            '<span class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_#ddb7ff]"></span>\n'
-            '<span class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">READY TO WATCH // VERIFIED STREAMS</span>\n'
-            '</div>\n'
-            '<span class="font-body-sm text-body-sm text-on-surface-variant">Verified streams · click a poster to play</span>\n'
-            '<div id="verifiedGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter"></div>\n'
+            + section_head('READY TO WATCH // VERIFIED STREAMS', 'Verified streams · click a poster to play')
+            + '<div id="verifiedGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-gutter"></div>\n'
         )
         middle = middle + verified_section
     else:
@@ -111,14 +115,10 @@ def page_shell(page):
         prefix = '' if page == 'genre' else search_panel + '\n'
         middle = (prefix + deck +
                   '<section class="mb-space-xl">\n'
-                  '<div class="flex items-center gap-2">\n'
-                  '<span class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_#ddb7ff]"></span>\n'
-                  '<span class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">' + titles[0] + '</span>\n'
-                  '</div>\n'
-                  '<span class="font-body-sm text-body-sm text-on-surface-variant">' + titles[1] + '</span>\n'
-                  '</section>\n'
+                  + section_head(titles[0], titles[1])
+                  + '</section>\n'
                   '<section>\n'
-                  '<div id="pageGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter"></div>\n')
+                  '<div id="pageGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-gutter"></div>\n')
         if page == 'genre':
             middle = middle.replace(
                 '<span class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">GENRE // MOVIES</span>',
