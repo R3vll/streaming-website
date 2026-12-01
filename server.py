@@ -1,9 +1,12 @@
 """Local server for the AetherStream IMDb UI.
 
-Serves the pages, the imdbinfo search API and a live stream resolver
-so every movie, TV show and anime poster can be played.
+Serves the React + Vite frontend (the `dist/` build output, when present)
+plus the imdbinfo search API and a live stream resolver so every movie,
+TV show and anime poster can be played.
 Start with start.bat (or: python server.py), then open
-http://127.0.0.1:8765/index.html
+http://127.0.0.1:8765/
+Build the frontend first with `npm install && npm run build`
+(start.bat does this automatically on first run).
 """
 import base64
 import glob
@@ -23,6 +26,10 @@ from imdbinfo import search_title
 
 PORT = 8765
 ROOT = os.path.dirname(os.path.abspath(__file__))
+DIST = os.path.join(ROOT, "dist")
+# Serve the Vite build when it exists; otherwise fall back to the repo root
+# (useful before the first `npm run build`).
+STATIC_DIR = DIST if os.path.isfile(os.path.join(DIST, "index.html")) else ROOT
 CACHE = {}
 CACHE_SECONDS = 600
 
@@ -441,7 +448,7 @@ def create_clip(url, start, duration, subtitle_url, title):
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory=ROOT, **kwargs)
+        super().__init__(*args, directory=STATIC_DIR, **kwargs)
 
     def send_json(self, obj, status=200):
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
@@ -573,6 +580,20 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.send_json({"success": True, "url": path, "duration": duration})
             except Exception as exc:
                 return self.send_json({"success": False, "error": str(exc)[:200]}, 502)
+        if parsed.path.startswith("/clips/"):
+            # Clips are written under ROOT/clips, which is outside dist/.
+            name = os.path.basename(parsed.path)
+            path = os.path.join(CLIPS_DIR, name)
+            if os.path.isfile(path) and name.endswith(".mp4"):
+                self.send_response(200)
+                self.send_header("Content-Type", "video/mp4")
+                self.send_header("Content-Length", str(os.path.getsize(path)))
+                self.send_header("Content-Disposition", 'attachment; filename="%s"' % name)
+                self.end_headers()
+                with open(path, "rb") as fh:
+                    shutil.copyfileobj(fh, self.wfile)
+                return
+            return self.send_json({"success": False, "error": "Clip not found"}, 404)
         return super().do_GET()
 
     def log_message(self, fmt, *args):
@@ -581,5 +602,5 @@ class Handler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
-    print(f"IMDb app ready at http://127.0.0.1:{PORT}/index.html")
+    print(f"IMDb app ready at http://127.0.0.1:{PORT}/ (serving {STATIC_DIR})")
     server.serve_forever()

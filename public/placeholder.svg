@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450" viewBox="0 0 300 450">
+  <rect width="300" height="450" fill="#131224"/>
+  <g fill="none" stroke="#a855f7" stroke-width="2" opacity="0.5">
+    <rect x="110" y="180" width="80" height="60" rx="8"/>
+    <path d="M110 210 L150 180 L190 210 L190 240 L110 240 Z"/>
+    <circle cx="135" cy="200" r="6"/>
+  </g>
+  <text x="150" y="270" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#cbd5e1">No poster</text>
+</svg>
