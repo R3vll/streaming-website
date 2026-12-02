@@ -167,7 +167,7 @@ function renderBookmarksGrid() {
 function resultCard(t) {
   var key = t._i !== undefined ? String(t._i) : 'live:' + encodeURIComponent(t.title);
   var rating = t.rating ? '★ ' + Number(t.rating).toFixed(1) : '—';
-  return '<div class="imdb-card group relative rounded-xl bg-surface-container-low/80 backdrop-blur-md border border-[rgba(168,85,247,0.2)] p-2 hover:bg-surface-container-high hover:border-[rgba(168,85,247,0.5)] hover:shadow-[0_0_18px_-4px_rgba(168,85,247,0.5)] hover:-translate-y-0.5 transition-all cursor-pointer" data-key="' + esc(key) + '">' +
+  return '<div class="imdb-card group relative rounded-xl bg-surface-container-low/80 backdrop-blur-md border border-[rgba(76,215,246,0.2)] p-2 hover:bg-surface-container-high hover:border-[rgba(76,215,246,0.5)] hover:shadow-[0_0_18px_-4px_rgba(76,215,246,0.5)] hover:-translate-y-0.5 transition-all cursor-pointer" data-key="' + esc(key) + '">' +
     '<div class="aspect-[2/3] rounded-lg overflow-hidden bg-surface-container-lowest">' + posterBlock(t) +
       '<div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-surface-container-lowest/85 backdrop-blur-md text-primary font-code-telemetry text-[10px]">' + rating + '</div>' +
     '</div>' +
@@ -179,10 +179,10 @@ function resultCard(t) {
 
 function gridCard(t) {
   var key = String(t._i);
-  return '<div class="imdb-card group flex flex-col rounded-2xl bg-surface-container-low/80 backdrop-blur-md border border-[rgba(168,85,247,0.2)] p-space-sm shadow-xl hover:border-[rgba(168,85,247,0.5)] hover:shadow-[0_0_24px_-4px_rgba(168,85,247,0.35)] hover:-translate-y-1 transition-all cursor-pointer" data-key="' + esc(key) + '">' +
+  return '<div class="imdb-card group flex flex-col rounded-2xl bg-surface-container-low/80 backdrop-blur-md border border-[rgba(76,215,246,0.2)] p-space-sm shadow-xl hover:border-[rgba(76,215,246,0.5)] hover:shadow-[0_0_24px_-4px_rgba(76,215,246,0.35)] hover:-translate-y-1 transition-all cursor-pointer" data-key="' + esc(key) + '">' +
     '<div class="relative w-full aspect-[2/3] rounded-xl overflow-hidden bg-surface-container-lowest mb-space-sm">' + posterBlock(t) +
       '<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>' +
-      '<div class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-secondary/15 border border-secondary/40 backdrop-blur-md text-secondary font-code-telemetry text-code-telemetry flex items-center gap-1.5">' + (t.ready ? '<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>▶ READY' : (t.anime ? 'ANIMES' : (t.type === 'tv' ? 'SERIES' : 'FEATURE'))) + '</div>' +
+      '<div class="absolute top-2 left-2 px-2 py-0.5 rounded-full backdrop-blur-md font-code-telemetry text-code-telemetry flex items-center gap-1.5 ' + (t.ready ? 'bg-emerald-400/15 border border-emerald-400/40 text-emerald-300' : 'bg-secondary/15 border border-secondary/40 text-secondary') + '">' + (t.ready ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>▶ READY' : (t.anime ? 'ANIMES' : (t.type === 'tv' ? 'SERIES' : 'FEATURE'))) + '</div>' +
       '<div class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-surface-container-lowest/85 backdrop-blur-md text-primary font-code-telemetry text-[11px] flex items-center gap-1"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings: \'FILL\' 1;">star</span>' + Number(t.rating || 0).toFixed(1) + '</div>' +
     '</div>' +
     '<div class="flex flex-col gap-1 px-1">' +
@@ -210,7 +210,7 @@ function renderGenreChips() {
   box.innerHTML = ['All'].concat(genres).map(function (g) {
     var active = g === movieGenre;
     return '<button type="button" data-genre="' + esc(g) + '" class="genre-chip shrink-0 rounded-full px-4 py-1.5 font-label-md text-label-md transition-colors ' +
-      (active ? 'bg-[#a855f7] text-white shadow-[0_0_16px_rgba(168,85,247,0.4)]' : 'bg-[#131224] border border-[rgba(255,255,255,0.08)] text-on-surface-variant hover:text-on-surface hover:border-[#a855f7] hover:bg-[rgba(168,85,247,0.08)]') + '">' + esc(g) + '</button>';
+      (active ? 'bg-[#03b5d3] text-white shadow-[0_0_16px_rgba(76,215,246,0.4)]' : 'bg-[#131224] border border-[rgba(255,255,255,0.08)] text-on-surface-variant hover:text-on-surface hover:border-[#22d3ee] hover:bg-[rgba(76,215,246,0.08)]') + '">' + esc(g) + '</button>';
   }).join('');
 }
 
@@ -278,6 +278,7 @@ function renderResults(list, label, query) {
   clearBtn.classList.toggle('hidden', !label);
   setExternal(query);
   statusEl.textContent = label ? label : defaultStatus();
+  renderDropdown(list, query);
 }
 
 function liveLookup(query) {
@@ -286,7 +287,7 @@ function liveLookup(query) {
   var url = 'https://v2.sg.media-imdb.com/suggestion/' + letter + '/' + encodeURIComponent(query) + '.json';
   fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
     var items = (data && data.d) ? data.d.filter(function (x) { return x.l && (x.qid === 'movie' || x.qid === 'tvSeries' || x.q === 'feature' || x.q === 'TV series'); }).slice(0, 24) : [];
-    if (!items.length) { statusEl.textContent = 'No match found for “' + query + '”.'; return; }
+    if (!items.length) { statusEl.textContent = 'No match found for “' + query + '”.'; renderDropdown([], query); return; }
     var list = items.map(function (x) {
       return { title: x.l, year: x.y || null, rating: null, poster: x.i ? x.i.imageUrl : '',
         type: (x.q === 'TV series' || x.qid === 'tvSeries') ? 'tv' : 'movie', live: true,
@@ -296,9 +297,97 @@ function liveLookup(query) {
     resultsBox.innerHTML = list.map(resultCard).join('');
     resultsBox.classList.remove('hidden');
     statusEl.textContent = list.length + ' live match' + (list.length === 1 ? '' : 'es') + ' for “' + query + '”';
+    renderDropdown(list, query);
   }).catch(function () {
     statusEl.textContent = 'No catalog match for “' + query + '”. Use “Search the web ↗” for any other title.';
+    renderDropdown([], query);
   });
+}
+
+/* ---- Live search dropdown (header + mobile inputs) ---- */
+var headerDropdown = document.getElementById('headerSearchDropdown');
+var mobileDropdown = document.getElementById('mobileSearchDropdown');
+var mobileInput = document.getElementById('mobileSearchInput');
+var headerClearBtn = document.getElementById('headerSearchClear');
+var mobileClearBtn = document.getElementById('mobileSearchClear');
+var dropdownItems = [];
+var dropdownIndex = -1;
+var activeSearchInput = null; // 'header' | 'mobile' | 'panel'
+
+function dropdownEl() {
+  if (activeSearchInput === 'header') return headerDropdown;
+  if (activeSearchInput === 'mobile') return mobileDropdown;
+  return null;
+}
+function hideDropdowns() {
+  [headerDropdown, mobileDropdown].forEach(function (d) { if (d) d.classList.add('hidden'); });
+  dropdownItems = [];
+  dropdownIndex = -1;
+}
+function closeMobileNav() {
+  var nav = document.getElementById('mobileNav');
+  if (nav) nav.classList.add('hidden');
+  var btn = document.getElementById('mobileNavBtn');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+function dropdownRow(t, i, active) {
+  var type = t.anime ? 'ANIME' : (t.type === 'tv' ? 'TV' : 'MOVIE');
+  return '<button type="button" data-dd="' + i + '" class="flex w-full items-center gap-3 px-3 py-2 text-left transition-colors ' +
+    (active ? 'bg-primary/15' : 'hover:bg-surface-container-high') + '">' +
+    '<span class="h-14 w-10 shrink-0 overflow-hidden rounded-md bg-surface-container-lowest">' +
+    (t.poster ? '<img src="' + esc(thumbUrl(t.poster, 200)) + '" alt="" loading="lazy" class="h-full w-full object-cover" onerror="this.remove()"/>' : '') +
+    '</span>' +
+    '<span class="min-w-0 flex-1">' +
+    '<span class="block truncate font-label-md text-label-md text-on-surface">' + esc(t.title || 'Untitled') + '</span>' +
+    '<span class="block font-code-telemetry text-[11px] text-on-surface-variant">' + esc(t.year || '—') + ' · ' + type + '</span>' +
+    '</span></button>';
+}
+function paintDropdown() {
+  var dd = dropdownEl();
+  if (!dd) return;
+  dd.innerHTML = dropdownItems.map(function (t, i) { return dropdownRow(t, i, i === dropdownIndex); }).join('');
+  dd.classList.remove('hidden');
+}
+function showDropdownLoading() {
+  var dd = dropdownEl();
+  if (!dd) return;
+  dd.innerHTML = '<div class="flex items-center gap-2 px-3 py-3 font-body-sm text-body-sm text-on-surface-variant"><span class="w-3 h-3 rounded-full bg-primary animate-pulse"></span>Searching…</div>';
+  dd.classList.remove('hidden');
+}
+function showDropdownEmpty(query) {
+  var dd = dropdownEl();
+  if (!dd) return;
+  dd.innerHTML = '<div class="px-3 py-3 font-body-sm text-body-sm text-on-surface-variant">No results for “' + esc(query || '') + '”. Press Enter for the full search.</div>';
+  dd.classList.remove('hidden');
+}
+/* Only render for the input the user is actually typing in, and only when
+   the result still matches what is in that input — a late response from an
+   earlier keystroke (or from a title already opened) must not reopen it. */
+function renderDropdown(list, query) {
+  var dd = dropdownEl();
+  if (!dd) return;
+  var q = (query || '').trim();
+  var current = activeSearchInput === 'header' ? (headerInput && headerInput.value) :
+    activeSearchInput === 'mobile' ? (mobileInput && mobileInput.value) : '';
+  if (!q || (current || '').trim().toLowerCase() !== q.toLowerCase()) { hideDropdowns(); return; }
+  dropdownItems = (list || []).slice(0, 8);
+  dropdownIndex = -1;
+  if (!dropdownItems.length) { showDropdownEmpty(q); return; }
+  paintDropdown();
+}
+function syncSearchClearButtons() {
+  if (headerClearBtn) headerClearBtn.classList.toggle('hidden', !(headerInput && headerInput.value));
+  if (mobileClearBtn) mobileClearBtn.classList.toggle('hidden', !(mobileInput && mobileInput.value));
+}
+function clearSearchFrom(which) {
+  var src = which === 'mobile' ? mobileInput : headerInput;
+  if (input) input.value = '';
+  if (headerInput) headerInput.value = '';
+  if (mobileInput) mobileInput.value = '';
+  hideDropdowns();
+  syncSearchClearButtons();
+  if (input) runSearch();
+  if (src) src.focus();
 }
 
 function runSearch() {
@@ -343,6 +432,8 @@ function runSearch() {
 
 function selectTitle(t, season, episode) {
   if (!t) return;
+  hideDropdowns();
+  if (mobileInput) mobileInput.value = '';
   var deck = document.getElementById('playerDeck');
   if (deck) deck.classList.remove('home-idle');
   clearTimeout(searchTimer);
@@ -1922,6 +2013,7 @@ document.addEventListener('click', function (e) {
 
 function runHeaderSearch() {
   if (!input || !headerInput) return;
+  hideDropdowns();
   input.value = headerInput.value;
   clearTimeout(searchTimer);
   runSearch();
@@ -1929,21 +2021,105 @@ function runHeaderSearch() {
   if (consoleEl && consoleEl.scrollIntoView) consoleEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 if (headerInput) {
+  headerInput.addEventListener('focus', function () { activeSearchInput = 'header'; });
   headerInput.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') { e.preventDefault(); runHeaderSearch(); headerInput.blur(); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!dropdownItems.length) return;
+      e.preventDefault();
+      var dir = e.key === 'ArrowDown' ? 1 : -1;
+      dropdownIndex = (dropdownIndex + dir + dropdownItems.length) % dropdownItems.length;
+      paintDropdown();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (dropdownIndex >= 0 && dropdownItems[dropdownIndex]) {
+        var t = dropdownItems[dropdownIndex];
+        hideDropdowns();
+        selectTitle(t);
+      } else {
+        hideDropdowns();
+        runHeaderSearch();
+        headerInput.blur();
+      }
+    } else if (e.key === 'Escape') {
+      hideDropdowns();
+    }
   });
-  headerInput.addEventListener('input', function () { if (input) input.value = headerInput.value; });
+  headerInput.addEventListener('input', function () {
+    if (input) { input.value = headerInput.value; input.dispatchEvent(new Event('input', { bubbles: true })); }
+    activeSearchInput = 'header';
+    syncSearchClearButtons();
+    if ((headerInput.value || '').trim()) showDropdownLoading();
+    else hideDropdowns();
+  });
 }
 if (headerSearchBtn) headerSearchBtn.addEventListener('click', runHeaderSearch);
+if (headerClearBtn) headerClearBtn.addEventListener('click', function () { clearSearchFrom('header'); });
+if (mobileClearBtn) mobileClearBtn.addEventListener('click', function () { clearSearchFrom('mobile'); });
+if (mobileInput) {
+  mobileInput.addEventListener('focus', function () { activeSearchInput = 'mobile'; });
+  mobileInput.addEventListener('input', function () {
+    activeSearchInput = 'mobile';
+    syncSearchClearButtons();
+    if ((mobileInput.value || '').trim()) showDropdownLoading();
+    else hideDropdowns();
+  });
+  mobileInput.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!dropdownItems.length) return;
+      e.preventDefault();
+      var dir = e.key === 'ArrowDown' ? 1 : -1;
+      dropdownIndex = (dropdownIndex + dir + dropdownItems.length) % dropdownItems.length;
+      paintDropdown();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (dropdownIndex >= 0 && dropdownItems[dropdownIndex]) {
+        var t = dropdownItems[dropdownIndex];
+        hideDropdowns();
+        closeMobileNav();
+        selectTitle(t);
+        mobileInput.blur();
+      } else {
+        hideDropdowns();
+        closeMobileNav();
+        if (headerSearchBtn) headerSearchBtn.click();
+        mobileInput.blur();
+      }
+    } else if (e.key === 'Escape') {
+      hideDropdowns();
+    }
+  });
+}
+document.addEventListener('click', function (e) {
+  var row = e.target.closest('[data-dd]');
+  if (row) {
+    var item = dropdownItems[Number(row.getAttribute('data-dd'))];
+    if (item) {
+      var fromMobile = activeSearchInput === 'mobile';
+      hideDropdowns();
+      if (fromMobile) closeMobileNav();
+      selectTitle(item);
+    }
+    return;
+  }
+  if (!e.target.closest('#headerSearchDropdown') && !e.target.closest('#mobileSearchDropdown') &&
+      !e.target.closest('#headerSearchInput') && !e.target.closest('#mobileSearchInput')) {
+    hideDropdowns();
+  }
+});
+syncSearchClearButtons();
 
 if (input) {
+  input.addEventListener('focus', function () { activeSearchInput = 'panel'; hideDropdowns(); });
   input.addEventListener('input', function () {
+    if (document.activeElement === input) { activeSearchInput = 'panel'; hideDropdowns(); }
     if (headerInput) headerInput.value = input.value;
+    if (mobileInput) mobileInput.value = input.value;
+    syncSearchClearButtons();
     clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, 120);
   });
   input.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); clearTimeout(searchTimer); runSearch(); input.blur(); }
-    else if (e.key === 'Escape') { input.value = ''; runSearch(); }
+    else if (e.key === 'Escape') { input.value = ''; hideDropdowns(); syncSearchClearButtons(); runSearch(); }
   });
 }
 if (searchBtn) searchBtn.addEventListener('click', function () {
@@ -1951,7 +2127,7 @@ if (searchBtn) searchBtn.addEventListener('click', function () {
   runSearch();
   if (input) input.focus();
 });
-if (clearBtn) clearBtn.addEventListener('click', function () { input.value = ''; runSearch(); input.focus(); });
+if (clearBtn) clearBtn.addEventListener('click', function () { input.value = ''; hideDropdowns(); syncSearchClearButtons(); runSearch(); input.focus(); });
 
 if (statusEl) statusEl.textContent = defaultStatus();
 if (PAGE === 'genre') movieGenre = new URLSearchParams(location.search).get('genre') || 'All';

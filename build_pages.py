@@ -36,12 +36,12 @@ INACTIVE_CLASSES = 'px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on
 
 
 def section_head(title, subtitle):
-    """One consistent section header: violet dot + glow, uppercase Space
+    """One consistent section header: cyan dot + glow, uppercase Space
     Grotesk heading, muted subtitle below (DESIGN.md pattern)."""
     return (
         '<div class="flex flex-col gap-space-sm pb-2">\n'
         '<div class="flex items-center gap-2">\n'
-        '<span class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_#ddb7ff]"></span>\n'
+        '<span class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_#4cd7f6]"></span>\n'
         '<span class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">' + title + '</span>\n'
         '</div>\n'
         '<span class="font-body-sm text-body-sm text-on-surface-variant">' + subtitle + '</span>\n'
