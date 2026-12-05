@@ -24,7 +24,8 @@ from urllib.parse import parse_qs, urlparse
 
 from imdbinfo import search_title
 
-PORT = 8765
+HOST = os.environ.get("HOST", "0.0.0.0")
+PORT = int(os.environ.get("PORT", "8765"))
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
 # Serve the Vite build when it exists; otherwise fall back to the repo root
@@ -601,6 +602,6 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
-    print(f"IMDb app ready at http://127.0.0.1:{PORT}/ (serving {STATIC_DIR})")
+    server = ThreadingHTTPServer((HOST, PORT), Handler)
+    print(f"IMDb app ready at http://{HOST}:{PORT}/ (serving {STATIC_DIR})")
     server.serve_forever()
