@@ -17,5 +17,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY server.py ./
 COPY streams.json ./
 COPY --from=frontend /app/dist ./dist
-EXPOSE 8765
+# Hugging Face Spaces routes to port 7860; Render injects its own $PORT at
+# runtime, which overrides this default.
+ENV PORT=7860
+EXPOSE 7860
 CMD ["python", "server.py"]
