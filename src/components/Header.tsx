@@ -50,7 +50,7 @@ export function Header() {
 
         {/* Logo */}
         <Link to="/" className="flex shrink-0 items-center gap-2">
-          <img src="omnix-logo.png?v=20261130" alt="OMNIX STREAMZ" className="h-10 w-auto" />
+          <img src="omnix-logo.png?v=20261213transparent" alt="OMNIX STREAMZ" className="h-10 w-auto" />
         </Link>
 
         {/* Desktop nav */}

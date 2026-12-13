@@ -5,7 +5,7 @@ export function Footer() {
         <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <img src="omnix-logo.png?v=20261130" alt="OMNIX STREAMZ" className="h-8 w-auto" />
+              <img src="omnix-logo.png?v=20261213transparent" alt="OMNIX STREAMZ" className="h-8 w-auto" />
             </div>
             <p className="mt-3 max-w-sm text-sm text-muted-foreground">
               Stream movies, TV shows and anime. Search any title and watch instantly.
