@@ -651,18 +651,59 @@ export function Player({ selection, onClose, onSelectEpisode }: PlayerProps) {
     setMuted(v.muted)
   }, [])
 
-  const toggleFullscreen = useCallback(() => {
-    const el = containerRef.current
-    if (!el) return
-    if (document.fullscreenElement) void document.exitFullscreen()
-    else void el.requestFullscreen().catch(() => {})
+  const toggleFullscreen = useCallback(async () => {
+    const doc = document as any
+    try {
+      if (doc.fullscreenElement || doc.webkitFullscreenElement) {
+        await (doc.exitFullscreen?.() ?? doc.webkitExitFullscreen?.())
+        return
+      }
+      const el = containerRef.current as any
+      if (!el) return
+      const request = el.requestFullscreen?.() ?? el.webkitRequestFullscreen?.()
+      if (!request) throw new Error('Fullscreen API unavailable')
+      await request
+      // Best effort: rotate phones to landscape while fullscreen.
+      try {
+        await (screen.orientation as any)?.lock?.('landscape')
+      } catch {
+        // Orientation lock unavailable (desktop / iOS) - ignore.
+      }
+    } catch {
+      // iOS Safari has no element fullscreen - use native video fullscreen.
+      // Otherwise fall back to theater for in-app browsers / embeds that
+      // deny the Fullscreen API.
+      const v = videoRef.current as any
+      if (v?.webkitEnterFullscreen) v.webkitEnterFullscreen()
+      else setTheater((t) => !t)
+    }
   }, [])
 
   useEffect(() => {
-    const onFs = () => setIsFullscreen(!!document.fullscreenElement)
-    document.addEventListener('fullscreenchange', onFs)
-    return () => document.removeEventListener('fullscreenchange', onFs)
+    const doc = document as any
+    const onFs = () => {
+      const fs = !!(doc.fullscreenElement || doc.webkitFullscreenElement)
+      setIsFullscreen(fs)
+      if (!fs) {
+        try {
+          screen.orientation?.unlock?.()
+        } catch {
+          // Nothing to unlock - ignore.
+        }
+      }
+    }
+    doc.addEventListener('fullscreenchange', onFs)
+    doc.addEventListener('webkitfullscreenchange', onFs)
+    return () => {
+      doc.removeEventListener('fullscreenchange', onFs)
+      doc.removeEventListener('webkitfullscreenchange', onFs)
+    }
   }, [])
+
+  useEffect(() => {
+    document.body.classList.toggle('theater-open', theater)
+    return () => document.body.classList.remove('theater-open')
+  }, [theater])
 
   const togglePiP = useCallback(async () => {
     const v = videoRef.current
@@ -825,6 +866,7 @@ export function Player({ selection, onClose, onSelectEpisode }: PlayerProps) {
 
   return (
     <div
+      id="playerChassis"
       ref={containerRef}
       tabIndex={0}
       onKeyDown={onContainerKeyDown}
@@ -834,11 +876,12 @@ export function Player({ selection, onClose, onSelectEpisode }: PlayerProps) {
       }}
       className={cn(
         'relative w-full overflow-hidden rounded-xl border border-white/[0.06] bg-black outline-none',
+        theater && 'theater',
         theater ? 'max-w-none' : 'max-w-[1100px]',
       )}
     >
       {/* Video */}
-      <div className="relative aspect-video w-full bg-black">
+      <div className="player-screen relative aspect-video w-full bg-black">
         <video
           ref={videoRef}
           className="h-full w-full"
@@ -882,7 +925,7 @@ export function Player({ selection, onClose, onSelectEpisode }: PlayerProps) {
             onClick={togglePlay}
             className="absolute inset-0 flex items-center justify-center bg-black/30"
           >
-            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-[#a855f7] to-[#9333ea] text-white shadow-[0_0_40px_rgba(168,85,247,0.7)] transition-transform hover:scale-105">
+            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-[#06b6d4] to-[#0891b2] text-white shadow-[0_0_40px_rgba(6,182,212,0.7)] transition-transform hover:scale-105">
               <Play className="ml-1 h-9 w-9 fill-current" />
             </span>
           </button>
@@ -1145,7 +1188,7 @@ export function Player({ selection, onClose, onSelectEpisode }: PlayerProps) {
 
         {/* Settings menu */}
         {settingsOpen && (
-          <div className="absolute bottom-20 right-3 z-20 w-72 overflow-hidden rounded-xl border border-white/10 bg-[#131224] text-foreground shadow-[0_16px_48px_rgba(0,0,0,0.6)]">
+          <div className="absolute bottom-20 right-3 z-20 w-72 overflow-hidden rounded-xl border border-white/10 bg-[#101a22] text-foreground shadow-[0_16px_48px_rgba(0,0,0,0.6)]">
             {settingsView === 'main' && (
               <div className="p-1.5">
                 <button
@@ -1357,7 +1400,7 @@ export function Player({ selection, onClose, onSelectEpisode }: PlayerProps) {
 
         {/* Stats panel */}
         {statsOpen && (
-          <div className="absolute bottom-20 left-3 z-20 w-72 rounded-xl border border-white/10 bg-[#131224]/95 p-4 text-sm shadow-[0_16px_48px_rgba(0,0,0,0.6)] backdrop-blur">
+          <div className="absolute bottom-20 left-3 z-20 w-72 rounded-xl border border-white/10 bg-[#101a22]/95 p-4 text-sm shadow-[0_16px_48px_rgba(0,0,0,0.6)] backdrop-blur">
             <div className="mb-3 flex items-center justify-between">
               <h3 className="font-display text-sm font-semibold uppercase tracking-[0.08em]">Stats for nerds</h3>
               <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => setStatsOpen(false)}>
@@ -1393,7 +1436,7 @@ export function Player({ selection, onClose, onSelectEpisode }: PlayerProps) {
 
         {/* Clip panel */}
         {clipOpen && (
-          <div className="absolute bottom-20 left-3 z-20 w-80 rounded-xl border border-white/10 bg-[#131224]/95 p-4 text-sm shadow-[0_16px_48px_rgba(0,0,0,0.6)] backdrop-blur">
+          <div className="absolute bottom-20 left-3 z-20 w-80 rounded-xl border border-white/10 bg-[#101a22]/95 p-4 text-sm shadow-[0_16px_48px_rgba(0,0,0,0.6)] backdrop-blur">
             <div className="mb-3 flex items-center justify-between">
               <h3 className="font-display text-sm font-semibold uppercase tracking-[0.08em]">Make a clip</h3>
               <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => setClipOpen(false)}>

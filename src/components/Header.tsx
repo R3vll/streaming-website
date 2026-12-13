@@ -35,7 +35,7 @@ export function Header() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-white/[0.06] bg-[#0a0a0f]/80 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-white/[0.06] bg-[#0a0f14]/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-[1600px] items-center gap-3 px-4 sm:px-6 xl:px-10">
         {/* Mobile hamburger */}
         <Button
@@ -127,7 +127,7 @@ export function Header() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="border-b border-white/[0.06] bg-[#0a0a0f]/95 px-4 pb-4 pt-2 backdrop-blur-xl xl:hidden">
+        <div className="border-b border-white/[0.06] bg-[#0a0f14]/95 px-4 pb-4 pt-2 backdrop-blur-xl xl:hidden">
           <form
             className="mb-3"
             onSubmit={(e) => {

@@ -141,7 +141,7 @@ export function SearchPage() {
               <button
                 key={`${r.id || r.title}-${r.year || ''}`}
                 type="button"
-                className="group overflow-hidden rounded-xl border border-[rgba(168,85,247,0.2)] bg-surface-container-low/80 text-left backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_8px_32px_rgba(168,85,247,0.35)]"
+                className="group overflow-hidden rounded-xl border border-[rgba(6,182,212,0.2)] bg-surface-container-low/80 text-left backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_8px_32px_rgba(6,182,212,0.35)]"
                 onClick={() =>
                   selectSearch({
                     title: r.title,

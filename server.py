@@ -125,6 +125,41 @@ def norm(value):
     return re.sub(r"[^a-z0-9]+", " ", text).strip()
 
 
+def suggestion_search(q):
+    """Fallback search via IMDb's public suggestion API.
+
+    The imdbinfo scraper reads imdb.com/find, which bot-blocks (HTTP 202)
+    Python TLS fingerprints on some networks. The suggestion endpoint
+    returns the same titles/posters without a rating; it is only used
+    when the scraper returns nothing.
+    """
+    letter = (q.strip()[:1].lower() or "a")
+    url = "https://v3.sg.media-imdb.com/suggestion/%s/%s.json" % (
+        urllib.parse.quote(letter, safe=""),
+        urllib.parse.quote(q.strip(), safe=""),
+    )
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        data = json.loads(resp.read().decode("utf-8", "replace"))
+    items = []
+    for row in data.get("d") or []:
+        tid = row.get("id") or ""
+        if not tid.startswith("tt"):
+            continue
+        qtype = str(row.get("q") or "").lower()
+        items.append({
+            "title": row.get("l") or "",
+            "year": row.get("y"),
+            "rating": None,
+            "poster": (row.get("i") or {}).get("imageUrl") or "",
+            "id": tid,
+            "type": "tv" if ("tv" in qtype or "series" in qtype) else "movie",
+            "url": "https://www.imdb.com/title/%s/" % tid,
+            "live": True,
+        })
+    return items
+
+
 VERIFIED_BY_ID, VERIFIED_BY_NAME = load_verified_streams()
 
 
@@ -487,6 +522,8 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.send_json(cached[1])
             try:
                 found = search_title(q)
+                if found is None or not getattr(found, "titles", None):
+                    raise RuntimeError("imdbinfo returned no results")
                 items = []
                 for t in (found.titles or []):
                     label = (t.kind or "").lower()
@@ -520,8 +557,16 @@ class Handler(SimpleHTTPRequestHandler):
                 data = {"results": items[:60], "count": len(items), "source": "imdbinfo"}
                 CACHE[key] = (time.time(), data)
                 return self.send_json(data)
-            except Exception as exc:
-                return self.send_json({"results": [], "count": 0, "error": str(exc)[:200]}, 502)
+            except Exception:
+                try:
+                    items = [it for it in suggestion_search(q) if kind == "all" or it["type"] == kind]
+                    items.sort(key=lambda it: (0 if (it["title"] or "").lower() == q.lower() else 1,
+                                               -(it["year"] or 0)))
+                    data = {"results": items[:60], "count": len(items), "source": "imdb-suggestion"}
+                    CACHE[key] = (time.time(), data)
+                    return self.send_json(data)
+                except Exception as exc:
+                    return self.send_json({"results": [], "count": 0, "error": str(exc)[:200]}, 502)
         if parsed.path == "/api/episodes":
             title = (query.get("q", [""])[0] or "").strip()
             year = (query.get("year", [""])[0] or "").strip()

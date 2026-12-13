@@ -40,7 +40,7 @@ export function TitleCard({ title, onSelect, showReady = true, onBookmarkToggle 
 
   return (
     <Card
-      className="group relative cursor-pointer overflow-hidden rounded-xl border border-[rgba(168,85,247,0.2)] bg-surface-container-low/80 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_8px_32px_rgba(168,85,247,0.35)]"
+      className="group relative cursor-pointer overflow-hidden rounded-xl border border-[rgba(6,182,212,0.2)] bg-surface-container-low/80 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_8px_32px_rgba(6,182,212,0.35)]"
       onClick={() => onSelect?.(title)}
       role="button"
       tabIndex={0}
@@ -61,7 +61,7 @@ export function TitleCard({ title, onSelect, showReady = true, onBookmarkToggle 
         />
         {/* Hover play overlay */}
         <div className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/40 group-hover:opacity-100">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#a855f7] to-[#9333ea] text-white shadow-[0_0_24px_rgba(168,85,247,0.6)]">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#06b6d4] to-[#0891b2] text-white shadow-[0_0_24px_rgba(6,182,212,0.6)]">
             <Play className="ml-0.5 h-5 w-5 fill-current" />
           </span>
         </div>
@@ -111,7 +111,7 @@ export function TitleCard({ title, onSelect, showReady = true, onBookmarkToggle 
 export function SectionHead({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
     <div className="mb-4 flex items-start gap-3">
-      <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-primary shadow-[0_0_10px_#ddb7ff]" />
+      <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-primary shadow-[0_0_10px_#67e8f9]" />
       <div>
         <h2 className="font-display text-lg font-bold uppercase tracking-[0.08em] text-foreground sm:text-xl">
           {title}

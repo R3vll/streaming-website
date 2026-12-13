@@ -192,7 +192,7 @@ export function SearchPanel({ onSelect }: SearchPanelProps) {
       </div>
 
       {open && q.trim().length >= 2 && (
-        <div className="absolute inset-x-0 top-full z-40 mt-2 overflow-hidden rounded-xl border border-white/10 bg-[#131224] shadow-[0_16px_48px_rgba(0,0,0,0.6)]">
+        <div className="absolute inset-x-0 top-full z-40 mt-2 overflow-hidden rounded-xl border border-white/10 bg-[#101a22] shadow-[0_16px_48px_rgba(0,0,0,0.6)]">
           <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2 text-xs text-muted-foreground">
             <span>
               {loading ? (

@@ -45,7 +45,7 @@ export function HomePage() {
       </div>
 
       {/* Hero */}
-      <section className="mb-10 rounded-2xl border border-[rgba(168,85,247,0.2)] bg-gradient-to-br from-surface-container-low via-surface to-surface-container px-6 py-10 sm:px-10">
+      <section className="mb-10 rounded-2xl border border-[rgba(6,182,212,0.2)] bg-gradient-to-br from-surface-container-low via-surface to-surface-container px-6 py-10 sm:px-10">
         <div className="max-w-2xl">
           <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-primary">
             <Sparkles className="h-3.5 w-3.5" /> OMNIX STREAMZ
