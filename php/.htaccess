@@ -1,0 +1,15 @@
+# OMNIX STREAMZ - Apache configuration for InfinityFree / any PHP host.
+# Static frontend files are served directly; everything else goes to index.php.
+
+RewriteEngine On
+
+# API routes -> PHP front controller
+RewriteRule ^api(/.*)?$ index.php [L,QSA]
+
+# Real files and folders (assets, clips, data) are served directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# SPA fallback + everything else
+RewriteRule ^ index.php [L,QSA]
